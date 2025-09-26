@@ -1,0 +1,45 @@
+# Oops-ssingnment-3
+package assignments;
+
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+public class readheavy {
+    public static void main(String[] args) {
+        System.out.println("HARI PRASATH E");
+        System.out.println("21172400670100");
+
+        List<String> list = new CopyOnWriteArrayList<>();
+
+        // Initial write
+        list.add("Java");
+        list.add("Python");
+        list.add("C++");
+
+        // Start multiple reader threads
+        for (int i = 0; i < 5; i++) {
+            new Thread(() -> {
+                for (String item : list) {
+                    System.out.println(Thread.currentThread().getName() + " reads: " + item);
+
+                    try {
+                        Thread.sleep(100); // simulate read delay
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
+                }
+            }, "Reader-" + i).start();
+        }
+
+        // Writer thread
+        new Thread(() -> {
+            try {
+                Thread.sleep(300); // wait before writing
+                list.add("Go");
+                System.out.println("Writer added: Go");
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }, "Writer").start();
+    }
+}
